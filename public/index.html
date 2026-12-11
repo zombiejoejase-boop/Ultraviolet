@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<link rel="icon" href="data:," />
+		<title>Ultraviolet</title>
+		<link rel="stylesheet" href="/styles.css" />
+	</head>
+	<body>
+		<!-- Password gate: shown until the visitor enters the password. -->
+		<main id="gate" class="screen">
+			<form id="gate-form" class="card" novalidate>
+				<svg
+					class="lock"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.6"
+					stroke-linecap="round"
+					aria-hidden="true"
+				>
+					<rect x="4.5" y="10.5" width="15" height="10" rx="2.5" />
+					<path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+				</svg>
+				<h1>Password required</h1>
+				<p class="sub">Enter the password to continue.</p>
+				<label class="sr-only" for="password">Password</label>
+				<div class="field">
+					<input
+						id="password"
+						type="password"
+						autocomplete="current-password"
+						placeholder="Password"
+					/>
+					<button type="submit" aria-label="Unlock">&#8594;</button>
+				</div>
+				<p id="error" class="error" role="alert" hidden>
+					Incorrect password. Try again.
+				</p>
+			</form>
+		</main>
+
+		<!-- Home page: revealed after unlocking. -->
+		<main id="home" class="screen" hidden>
+			<header class="topbar">
+				<span class="brand">Ultraviolet</span>
+				<button id="lock" class="lock-btn" type="button">Lock</button>
+			</header>
+			<section class="hero">
+				<h1>Where to?</h1>
+				<p class="sub">Browse the web through the Ultraviolet proxy.</p>
+				<form id="browse-form" class="search">
+					<label class="sr-only" for="address">URL or search term</label>
+					<input
+						id="address"
+						type="text"
+						inputmode="url"
+						autocomplete="off"
+						spellcheck="false"
+						placeholder="Enter a URL"
+					/>
+					<button type="submit">Browse</button>
+				</form>
+			</section>
+		</main>
+
+		<script src="/gate.js"></script>
+	</body>
+</html>
